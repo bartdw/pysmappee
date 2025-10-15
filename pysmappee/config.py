@@ -6,14 +6,17 @@ config['API_URL'] = {
         'authorize_url': 'https://app1pub.smappee.net/dev/v1/oauth2/authorize',
         'token_url': 'https://app1pub.smappee.net/dev/v3/oauth2/token',
         'servicelocation_url': 'https://app1pub.smappee.net/dev/v3/servicelocation',
+        'chargingstations_url': 'https://app1pub.smappee.net/dev/v3/chargingstations',
     },
     2: {
         'token_url': 'https://farm2pub.smappee.net/dev/v3/oauth2/token',
         'servicelocation_url': 'https://farm2pub.smappee.net/dev/v3/servicelocation',
+        'chargingstations_url': 'https://farm2pub.smappee.net/dev/v3/chargingstations',
     },
     3: {
         'token_url': 'https://farm3pub.smappee.net/dev/v3/oauth2/token',
         'servicelocation_url': 'https://farm3pub.smappee.net/dev/v3/servicelocation',
+        'chargingstations_url': 'https://farm3pub.smappee.net/dev/v3/chargingstations',
     },
 }
 

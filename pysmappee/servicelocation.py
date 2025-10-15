@@ -5,6 +5,7 @@ from .appliance import SmappeeAppliance
 from .helper import is_smappee_solar, is_smappee_genius, is_smappee_connect, is_smappee_plus
 from .measurement import SmappeeMeasurement
 from .sensor import SmappeeSensor
+from .charger import SmappeeCharger
 from cachetools import TTLCache
 
 
@@ -41,6 +42,7 @@ class SmappeeServiceLocation(object):
         self._actuators = {}
         self._sensors = {}
         self._measurements = {}
+        self._chargers = {}
 
         # realtime values
         self._realtime_values = {
@@ -206,6 +208,15 @@ class SmappeeServiceLocation(object):
                 self._add_sensor(id=sensor.get('id'),
                                  name=sensor.get('name'),
                                  channels=sensor.get('channels'))
+
+            # Load charging stations
+            for cs in sl_metering_configuration.get('chargingStations', []):
+                chargingStationSerialNumber = cs.get('serialNumber')
+
+                for charger in cs.get('chargers'):
+                    self._add_charger(chargingStationSerialNumber=chargingStationSerialNumber,
+                                      rest_payload=charger
+                                      )
 
             # Set phase type
             self.phase_type = sl_metering_configuration.get('phaseType') if 'phaseType' in sl_metering_configuration else None
@@ -434,6 +445,24 @@ class SmappeeServiceLocation(object):
                                                    type=type,
                                                    subcircuit_type=subcircuitType,
                                                    channels=channels)
+    
+    @property
+    def chargers(self):
+        return self._chargers
+    
+    def _add_charger(self, chargingStationSerialNumber, rest_payload):
+        uuid = rest_payload.get('uuid')
+        self.chargers[uuid] = SmappeeCharger(
+                                service_location=self,
+                                chargingStationSerialNumber=chargingStationSerialNumber,
+                                position=rest_payload.get('position'),
+                                uuid=uuid,
+                                serialNumber=rest_payload.get('serialNumber'),
+                                minPower=rest_payload.get('minPower'),
+                                maxPower=rest_payload.get('maxPower'),
+                                minCurrent=rest_payload.get('minCurrent'),
+                                maxCurrent=rest_payload.get('maxCurrent')
+                            )
 
     @property
     def total_power(self):

@@ -169,6 +169,13 @@ class SmappeeMqtt(threading.Thread):
                                                               state=plug_state,
                                                               since=plug_state_since,
                                                               api=False)
+            # carcharger topics
+            elif message.topic.startswith(f'{self.topic_prefix}/etc/carcharger/acchargingcontroller/v1/devices/') \
+                and message.topic.endswith('/property/chargingstate'):
+                    device_id = message.topic.split('/')[7]
+                    charger = self._service_location.chargers[device_id]
+                    charger.update_from_mqtt(json.loads(message.payload))
+
 
             # smart device and ETC topics
             elif message.topic.startswith(f'{self.topic_prefix}/etc/'):

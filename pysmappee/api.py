@@ -207,6 +207,19 @@ class SmappeeApi:
         r = requests.get(url, headers=self.headers)
         r.raise_for_status()
         return r.text
+    
+    @authenticated
+    def set_charging_mode(self, chargingStationSerialNumber, position, payload):
+        url = urljoin(
+            config['API_URL'][self._farm]['chargingstations_url'],
+            chargingStationSerialNumber,
+            "connectors",
+            position,
+            "mode"
+        )
+        r = requests.put(url, headers=self.headers, json=payload)
+        r.raise_for_status()
+        return r
 
     def _to_milliseconds(self, time):
         if isinstance(time, dt.datetime):
